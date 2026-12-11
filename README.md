@@ -61,18 +61,15 @@ Because the technologies involved in modern telemetry such as RPC frameworks, se
 
 **RPC & Transport Foundations**
 
-- [Remote Procedure Calls (RPC)](./docs/01_README_RPC.md): Introduction to Remote Procedure Calls (RPC).
-- [JSON-RPC](./docs/02_README_json_rpc.md): Understanding JSON-RPC mechanics.
-- [Protocol Buffers (Protobuf)](./docs/03_README_proto.md): Data serialization using Protocol Buffers (Protobuf).
-- [gRPC framework](./docs/04_README_gRPC.md): The gRPC framework and HTTP/2 transport.
+For the foundational guides on RPC, Protocol Buffers, and gRPC, see the [web-services](https://github.com/ManiAm/web-services) project.
 
 **Data Modeling with YANG**
 
-- [YANG introduction](./docs/05_README_yang.md): Data modeling with YANG and OpenConfig.
-- [YANG language reference](./docs/05a_README_yang_syntax.md): Detailed walkthrough of YANG syntax, types, and constructs.
-- [YANG validation](./docs/05b_README_yang_validation.md): How YANG models enforce data correctness, and the tools used to validate data.
-- [YANG validation in SONiC](./docs/05c_README_yang_validation_sonic.md): How SONiC uses YANG to validate CONFIG_DB writes — CVL, sonic_yang, and which writers go through validation.
-- [YANG-to-Redis translation in SONiC](./docs/05d_README_yang_translation_sonic.md): How SONiC translates YANG paths to Redis operations — OpenConfig models, annotation files, transformers, and SONiC extension definitions.
+- [YANG introduction](./docs/01_README_yang.md): Data modeling with YANG and OpenConfig.
+- [YANG language reference](./docs/02_README_yang_syntax.md): Detailed walkthrough of YANG syntax, types, and constructs.
+- [YANG validation](./docs/03_README_yang_validation.md): How YANG models enforce data correctness, and the tools used to validate data.
+- [YANG validation in SONiC](./docs/04_README_yang_validation_sonic.md): How SONiC uses YANG to validate CONFIG_DB writes — CVL, sonic_yang, and which writers go through validation.
+- [YANG-to-Redis translation in SONiC](./docs/05_README_yang_translation_sonic.md): How SONiC translates YANG paths to Redis operations — OpenConfig models, annotation files, transformers, and SONiC extension definitions.
 
 **Network Management & gNMI**
 
@@ -95,7 +92,7 @@ The topology includes several key components:
 
 This setup allows us to reproduce the same telemetry workflow used in production environments: the network device publishes operational data, and external systems collect and analyze it.
 
-> Follow the [setup guide](./docs/GNS_node_setup.md) to configure the nodes used in the GNS3 topology.
+> Follow the [setup guide](./docs/10_GNS_node_setup.md) to configure the nodes used in the GNS3 topology.
 
 ### Sending gNMI Requests Using the CLI
 

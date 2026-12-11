@@ -22,7 +22,7 @@ These protocols are not replacements for gRPC. Instead, they are standardized AP
 
 gNMI is a standardized API for network configuration management and telemetry retrieval. It allows external systems such as network controllers, monitoring platforms, or automation tools to interact with network devices using a consistent interface. The protocol defines how configuration data and operational state information can be retrieved, modified, or monitored remotely.
 
-gNMI typically relies on [YANG data models](./05_README_yang.md) to define the structure of configuration and state data. Instead of using traditional command-line interfaces (CLI) or vendor-specific APIs, network operators can programmatically access device configuration using structured data models. This improves automation, consistency, and interoperability across different vendors and platforms.
+gNMI typically relies on [YANG data models](./01_README_yang.md) to define the structure of configuration and state data. Instead of using traditional command-line interfaces (CLI) or vendor-specific APIs, network operators can programmatically access device configuration using structured data models. This improves automation, consistency, and interoperability across different vendors and platforms.
 
 Another important feature of gNMI is streaming telemetry. Rather than repeatedly polling devices for status information, a controller can subscribe to specific data paths and receive continuous updates whenever values change. This subscription model greatly improves scalability and efficiency in large networks, particularly in modern data center environments where thousands of devices must be monitored in real time.
 

@@ -7,7 +7,7 @@ Earlier [management protocols](./06_README_network_management.md) such as SNMP, 
 
 ## YANG Data Models in gNMI
 
-gNMI provides the RPC mechanisms for transporting management data between a client and a network device, but it does not define the structure or meaning of that data. This is where [YANG](./05_README_yang.md) data models play a critical role. YANG organizes configuration and operational data into a structured hierarchical tree. Each configuration element or telemetry metric has a clearly defined path within this tree. For example:
+gNMI provides the RPC mechanisms for transporting management data between a client and a network device, but it does not define the structure or meaning of that data. This is where [YANG](./01_README_yang.md) data models play a critical role. YANG organizes configuration and operational data into a structured hierarchical tree. Each configuration element or telemetry metric has a clearly defined path within this tree. For example:
 
 ```text
 /interfaces/interface[name=Ethernet0]/state/counters/in-octets
@@ -26,11 +26,11 @@ gNMI was designed with three major goals: efficient transport, compact data enco
 
 ### Transport Layer: gRPC over HTTP/2
 
-gNMI uses [gRPC](./04_README_gRPC.md) as its transport mechanism, which runs on top of HTTP/2. Unlike older protocols that rely on SSH or stateless HTTP request-response semantics, HTTP/2 allows for persistent multiplexed connections. A client establishes a single secure TLS connection to a network device and can then exchange multiple concurrent requests and telemetry streams over that same connection. This greatly reduces connection overhead and improves performance in large-scale environments.
+gNMI uses gRPC as its transport mechanism, which runs on top of HTTP/2. Unlike older protocols that rely on SSH or stateless HTTP request-response semantics, HTTP/2 allows for persistent multiplexed connections. A client establishes a single secure TLS connection to a network device and can then exchange multiple concurrent requests and telemetry streams over that same connection. This greatly reduces connection overhead and improves performance in large-scale environments.
 
 ### Efficient Data Encoding: Protocol Buffers
 
-While gNMI can support JSON encoding, its native format is [Protocol Buffers](./03_README_proto.md) (Protobuf). Protobuf is a compact binary serialization format that is significantly smaller and faster to process than text-based formats like XML or JSON. Because network devices often have limited CPU resources, this efficiency reduces processing overhead and improves telemetry throughput.
+While gNMI can support JSON encoding, its native format is Protocol Buffers (Protobuf). Protobuf is a compact binary serialization format that is significantly smaller and faster to process than text-based formats like XML or JSON. Because network devices often have limited CPU resources, this efficiency reduces processing overhead and improves telemetry throughput.
 
 ### Streaming Telemetry
 

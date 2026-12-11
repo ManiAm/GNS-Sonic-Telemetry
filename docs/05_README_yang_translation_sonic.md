@@ -116,7 +116,7 @@ sonic-showtech-annot.yang
 
 ## SONiC Extension Definitions
 
-The `sonic-ext:xxx` are custom YANG extensions defined in the [`sonic-extension`](https://github.com/sonic-net/sonic-mgmt-common/blob/master/models/yang/sonic/common/sonic-extension.yang) module. These extensions bridge standard YANG and SONiC's Redis architecture. For background on how YANG extensions work in general, see [Extension in YANG](05a_README_yang_syntax.md#extension-in-yang).
+The `sonic-ext:xxx` are custom YANG extensions defined in the [`sonic-extension`](https://github.com/sonic-net/sonic-mgmt-common/blob/master/models/yang/sonic/common/sonic-extension.yang) module. These extensions bridge standard YANG and SONiC's Redis architecture. For background on how YANG extensions work in general, see [Extension in YANG](02_README_yang_syntax.md#extension-in-yang).
 
 The extensions fall into two categories: **declarative mappings** that Translib resolves directly, and **transformer registrations** that point to Go functions for programmatic logic.
 
@@ -140,7 +140,7 @@ The extensions fall into two categories: **declarative mappings** that Translib 
 
 By default, SONiC YANG models target CONFIG_DB with `|` as the key delimiter. The `db-name` extension overrides the target database, and `key-delim` overrides the delimiter. This allows a single YANG model to span multiple Redis databases — essential because SONiC distributes data across CONFIG_DB, STATE_DB, APPL_DB, and COUNTERS_DB.
 
-> **Note:** The `sonic-extension` module also defines validation extensions (`sonic-ext:custom-validation`, `sonic-ext:dependent-on`) used in native `sonic-*.yang` models for CONFIG_DB enforcement. These are covered in [YANG Validation in SONiC](05c_README_yang_validation_sonic.md).
+> **Note:** The `sonic-extension` module also defines validation extensions (`sonic-ext:custom-validation`, `sonic-ext:dependent-on`) used in native `sonic-*.yang` models for CONFIG_DB enforcement. These are covered in [YANG Validation in SONiC](04_README_yang_validation_sonic.md).
 
 ## Transformers
 
@@ -222,4 +222,4 @@ This mechanism enables developers to expose custom telemetry metrics or configur
 
 ---
 
-**Previous**: [← YANG Validation in SONiC](05c_README_yang_validation_sonic.md) · **Next**: [Network Management Protocols →](06_README_network_management.md)
+**Previous**: [← YANG Validation in SONiC](04_README_yang_validation_sonic.md) · **Next**: [Network Management Protocols →](06_README_network_management.md)

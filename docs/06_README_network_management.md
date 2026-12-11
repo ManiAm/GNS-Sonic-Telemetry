@@ -14,7 +14,7 @@ Although SNMP technically supports configuration changes, it has historically be
 
 ## The Move to Model-Driven Management
 
-To address the limitations of SNMP and CLI-based approaches, the networking industry moved toward model-driven network management. This approach separates the data model from the transport protocol, allowing devices and management systems to exchange structured data defined by a common schema. As part of this effort, the IETF standardized [YANG](./05_README_yang.md), a data modeling language designed specifically for network configuration and operational data.
+To address the limitations of SNMP and CLI-based approaches, the networking industry moved toward model-driven network management. This approach separates the data model from the transport protocol, allowing devices and management systems to exchange structured data defined by a common schema. As part of this effort, the IETF standardized [YANG](./01_README_yang.md), a data modeling language designed specifically for network configuration and operational data.
 
 A common misconception is that YANG is a network protocol. In reality, YANG only defines the structure of configuration and operational data. It does not define how that data is transmitted. Instead, several protocols use YANG-defined models to exchange data between systems:
 
@@ -70,4 +70,4 @@ Refer to [gNMI guide](./08_README_gnmi.md) for more details.
 
 ---
 
-**Previous**: [← YANG-to-Redis Translation in SONiC](05d_README_yang_translation_sonic.md) · **Next**: [The gRPC Networking Suite →](07_README_grpc_suite.md)
+**Previous**: [← YANG-to-Redis Translation in SONiC](05_README_yang_translation_sonic.md) · **Next**: [The gRPC Networking Suite →](07_README_grpc_suite.md)

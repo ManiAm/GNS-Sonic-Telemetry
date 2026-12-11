@@ -49,7 +49,7 @@ Separating these interfaces ensures that heavy traffic on one interface such as 
 
 ## SONiC gNMI Architecture
 
-The previous documents covered how YANG paths are [translated into Redis operations](05d_README_yang_translation_sonic.md) (Translib, annotation files, transformers) and how CONFIG_DB writes are [validated against native `sonic-*.yang` models](05c_README_yang_validation_sonic.md) (CVL). This section shows how these components fit together inside the gNMI request pipeline.
+The previous documents covered how YANG paths are [translated into Redis operations](05_README_yang_translation_sonic.md) (Translib, annotation files, transformers) and how CONFIG_DB writes are [validated against native `sonic-*.yang` models](04_README_yang_validation_sonic.md) (CVL). This section shows how these components fit together inside the gNMI request pipeline.
 
 Both the `gnmi` container and the `mgmt-framework` container share the same `Translib` backend. Because both gNMI and RESTCONF use the same translation and validation layers, SONiC maintains consistent behavior across management interfaces.
 
@@ -116,7 +116,7 @@ The translated write is now:
 CONFIG_DB  →  PORT|Ethernet0  →  { "mtu": "9100" }
 ```
 
-For full details on annotation files, extensions, and transformer types, see [YANG-to-Redis Translation](05d_README_yang_translation_sonic.md).
+For full details on annotation files, extensions, and transformer types, see [YANG-to-Redis Translation](05_README_yang_translation_sonic.md).
 
 ### Steps 10–12 — Process Write
 
@@ -146,7 +146,7 @@ CVL runs four validation phases:
 
 CVL returns a pass/fail status *(step 20)*. If the client had sent `99999` (out of range) or `"banana"` (wrong type), CVL would reject at step 13 and the transaction would be rolled back.
 
-For CVL's validation details and which writers go through YANG validation, see [YANG Validation in SONiC](05c_README_yang_validation_sonic.md).
+For CVL's validation details and which writers go through YANG validation, see [YANG Validation in SONiC](04_README_yang_validation_sonic.md).
 
 ### Steps 21–24 — Redis Commit
 
@@ -171,4 +171,4 @@ For a `Get` request, the reverse path applies: Translib reads from Redis, and th
 
 ---
 
-**Previous**: [← gNMI (gRPC Network Management Interface)](08_README_gnmi.md) · **Next**: [GNS3 Lab Setup →](GNS_node_setup.md)
+**Previous**: [← gNMI (gRPC Network Management Interface)](08_README_gnmi.md) · **Next**: [GNS3 Lab Setup →](10_GNS_node_setup.md)

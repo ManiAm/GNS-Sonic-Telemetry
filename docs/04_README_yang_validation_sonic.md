@@ -67,11 +67,11 @@ The table below groups every native model by functional area.
 
 ## The Two YANG Engines
 
-The [YANG Validation](05b_README_yang_validation.md) document covers how YANG constraints work in general and introduces the generic open-source tools (`libyang`, `ygot`) that can validate data against any YANG model. SONiC builds on these foundations with two purpose-built validation engines, each tailored to a different part of the system.
+The [YANG Validation](03_README_yang_validation.md) document covers how YANG constraints work in general and introduces the generic open-source tools (`libyang`, `ygot`) that can validate data against any YANG model. SONiC builds on these foundations with two purpose-built validation engines, each tailored to a different part of the system.
 
 ### CVL (Config Validation Library)
 
-[CVL](https://github.com/sonic-net/sonic-mgmt-common/tree/master/cvl) is a Go library in the sonic-mgmt-common repository. Internally, it uses [ygot](05b_README_yang_validation.md#ygot-go-library) for YANG-to-Go struct generation and a YANG parser built on [libyang](05b_README_yang_validation.md#libyang-c-library) (via cgo) to load the native `sonic-*.yang` models. On top of these generic foundations, CVL adds SONiC-specific logic.
+[CVL](https://github.com/sonic-net/sonic-mgmt-common/tree/master/cvl) is a Go library in the sonic-mgmt-common repository. Internally, it uses [ygot](03_README_yang_validation.md#ygot-go-library) for YANG-to-Go struct generation and a YANG parser built on [libyang](03_README_yang_validation.md#libyang-c-library) (via cgo) to load the native `sonic-*.yang` models. On top of these generic foundations, CVL adds SONiC-specific logic.
 
 CVL validates **each edit individually**. It checks the operation (create, update, delete) against the YANG model for that table. The validation sequence is:
 
@@ -82,7 +82,7 @@ CVL validates **each edit individually**. It checks the operation (create, updat
 
 If a proposed change violates any constraint, CVL rejects it — the caller receives an error and the data is never written.
 
-CVL is called by [Translib](05d_README_yang_translation_sonic.md), the shared backend that translates YANG paths into Redis operations for RESTCONF, gNMI, and the `sonic-cli` (KLISH) shell. Only after CVL returns success does the transaction proceed to the Redis `EXEC`.
+CVL is called by [Translib](05_README_yang_translation_sonic.md), the shared backend that translates YANG paths into Redis operations for RESTCONF, gNMI, and the `sonic-cli` (KLISH) shell. Only after CVL returns success does the transaction proceed to the Redis `EXEC`.
 
 <img src="../pics/translib-overview.png" alt="segment" width="750">
 
@@ -90,7 +90,7 @@ CVL is called by [Translib](05d_README_yang_translation_sonic.md), the shared ba
 
 ### sonic_yang (Python)
 
-`sonic_yang` is a Python library used by the `config` CLI utilities. Internally, it uses [libyang](05b_README_yang_validation.md#libyang-c-library) (via Python bindings) to parse the native `sonic-*.yang` models and validate CONFIG_DB data. It is the engine behind `config apply-patch`, `config replace`, and `config reload`. These commands do not validate one edit at a time. Instead, they simulate the **entire resulting configuration**, load it into `sonic_yang`, and call `validate_data_tree()` to check the whole tree at once. If validation fails, nothing is written.
+`sonic_yang` is a Python library used by the `config` CLI utilities. Internally, it uses [libyang](03_README_yang_validation.md#libyang-c-library) (via Python bindings) to parse the native `sonic-*.yang` models and validate CONFIG_DB data. It is the engine behind `config apply-patch`, `config replace`, and `config reload`. These commands do not validate one edit at a time. Instead, they simulate the **entire resulting configuration**, load it into `sonic_yang`, and call `validate_data_tree()` to check the whole tree at once. If validation fails, nothing is written.
 
 <img src="../pics/sonic-yang.png" alt="segments" width="700">
 
@@ -132,4 +132,4 @@ When the field is absent or set to `disable`, those subcommands store the fields
 
 ---
 
-**Previous**: [← YANG Validation](05b_README_yang_validation.md) · **Next**: [YANG-to-Redis Translation in SONiC →](05d_README_yang_translation_sonic.md)
+**Previous**: [← YANG Validation](03_README_yang_validation.md) · **Next**: [YANG-to-Redis Translation in SONiC →](05_README_yang_translation_sonic.md)

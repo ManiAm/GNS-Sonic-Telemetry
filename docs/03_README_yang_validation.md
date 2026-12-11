@@ -24,7 +24,7 @@ Data validation is performed at runtime, when configuration is applied or data i
 
 YANG provides a rich set of built-in constructs for expressing validation rules. These constructs fall into four categories: type constraints, structural constraints, referential constraints, and conditional constraints.
 
-> For detailed syntax and examples of these constructs, see the [YANG Language Reference](./05a_README_yang_syntax.md).
+> For detailed syntax and examples of these constructs, see the [YANG Language Reference](./02_README_yang_syntax.md).
 
 ### Type Constraints
 
@@ -318,4 +318,4 @@ The general guidance from [RFC 9907](https://www.rfc-editor.org/rfc/rfc9907.html
 
 ---
 
-**Previous**: [← YANG Module Structure](05a_README_yang_syntax.md) · **Next**: [YANG Validation in SONiC →](05c_README_yang_validation_sonic.md)
+**Previous**: [← YANG Module Structure](02_README_yang_syntax.md) · **Next**: [YANG Validation in SONiC →](04_README_yang_validation_sonic.md)

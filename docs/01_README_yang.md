@@ -107,7 +107,7 @@ module: simple-interface
 
 In this tree, `rw` indicates read-write (configurable) nodes while `ro` indicates read-only (operational) nodes. The `*` after `interface` shows it is a list, and the `?` after a leaf name means the leaf is optional. Notice how the `counters` subtree is marked `ro` because of the `config false` statement — this is the telemetry data that a collector would subscribe to.
 
-> For a detailed walkthrough of YANG syntax, including built-in types, derived types, import and include mechanisms, list and choice constructs, XPath constraints, and YIN, see the [YANG Language Reference](./05a_README_yang_syntax.md). To understand how YANG models enforce data correctness at runtime, see [YANG Validation](./05b_README_yang_validation.md).
+> For a detailed walkthrough of YANG syntax, including built-in types, derived types, import and include mechanisms, list and choice constructs, XPath constraints, and YIN, see the [YANG Language Reference](./02_README_yang_syntax.md). To understand how YANG models enforce data correctness at runtime, see [YANG Validation](./03_README_yang_validation.md).
 
 ## Standard Vs. Vendor-Specific YANG Models
 
@@ -133,4 +133,4 @@ OpenConfig's primary focus is on creating YANG models that are directly usable f
 
 ---
 
-**Previous**: [← gRPC (Google Remote Procedure Call)](04_README_gRPC.md) · **Next**: [YANG Module Structure →](05a_README_yang_syntax.md)
+**Next**: [YANG Module Structure →](02_README_yang_syntax.md)

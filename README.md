@@ -59,9 +59,10 @@ By combining gRPC, Protocol Buffers, and YANG-based data models, gNMI enables sc
 
 Because the technologies involved in modern telemetry such as RPC frameworks, serialization formats, and data modeling can be complex, this project includes a structured set of guides designed to build knowledge progressively. The following documents introduce the underlying concepts step by step, beginning with basic remote communication principles and gradually moving toward SONiC-specific telemetry implementations.
 
-**RPC & Transport Foundations**
+**RPC and Transport Foundations**
 
-For the foundational guides on RPC, Protocol Buffers, and gRPC, see the [web-services](https://github.com/ManiAm/web-services) project.
+- [Protocol Buffers (Protobuf)](https://github.com/ManiAm/data-serialization-and-configuration-formats/blob/master/docs/09-protocol-buffers.md): Data serialization using Protocol Buffers.
+- [gRPC](https://github.com/ManiAm/web-services/blob/master/docs/17_gRPC.md): The gRPC framework, RPC patterns, and HTTP/2 transport.
 
 **Data Modeling with YANG**
 
